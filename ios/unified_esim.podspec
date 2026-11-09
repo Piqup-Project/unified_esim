@@ -9,9 +9,9 @@ Pod::Spec.new do |s|
   s.description      = <<-DESC
 Unified eSIM compatibility diagnostics, LPA activation-code parsing and multi-strategy profile installation for Android and iOS.
                        DESC
-  s.homepage         = 'http://example.com'
-  s.license          = { :file => '../LICENSE' }
-  s.author           = { 'Your Company' => 'email@example.com' }
+  s.homepage         = 'https://github.com/Piqup-Project/unified_esim'
+  s.license          = { :type => 'MIT', :file => '../LICENSE' }
+  s.author           = 'Piqup-Project'
   s.source           = { :path => '.' }
   s.source_files = 'unified_esim/Sources/unified_esim/**/*'
   s.dependency 'Flutter'

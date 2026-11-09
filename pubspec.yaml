@@ -1,7 +1,8 @@
 name: unified_esim
 description: "Unified eSIM compatibility diagnostics, LPA activation-code parsing and multi-strategy profile installation for Android and iOS."
 version: 0.1.0
-homepage:
+repository: https://github.com/Piqup-Project/unified_esim
+issue_tracker: https://github.com/Piqup-Project/unified_esim/issues
 
 environment:
   sdk: ^3.13.7
