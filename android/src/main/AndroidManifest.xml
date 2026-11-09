@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+      unified_esim needs no permissions. It deliberately does NOT declare:
+        - WRITE_EMBEDDED_SUBSCRIPTIONS (privileged; third-party apps never get it)
+        - READ_PHONE_STATE (optional: if the host app grants it, the system-LPA
+          strategy also compares active subscription IDs before/after the flow)
+        - custom <permission> elements or services (they merge into every host app)
+      The <queries> entries let resolveActivity() see the system eSIM screens on
+      Android 11+ package visibility rules.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.telephony.euicc.action.START_EUICC_ACTIVATION" />
+        </intent>
+        <intent>
+            <action android:name="android.telephony.euicc.action.MANAGE_EMBEDDED_SUBSCRIPTIONS" />
+        </intent>
+    </queries>
+</manifest>
