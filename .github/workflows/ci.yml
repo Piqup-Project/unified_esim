@@ -73,6 +73,19 @@ jobs:
       - name: Use CocoaPods instead of Swift Package Manager
         if: matrix.integration == 'cocoapods'
         run: flutter config --no-enable-swift-package-manager
+      # The example's Xcode project references the plugin's Swift package (and
+      # the FlutterFramework package it depends on) so the plugin can be edited
+      # from Xcode. Flutter only generates FlutterFramework when Swift Package
+      # Manager is on, so with it off Xcode cannot resolve the plugin package
+      # and fails before the build starts. Drop both references for this job;
+      # the plugin is then built from its podspec only.
+      - name: Remove Swift package references from the example project
+        if: matrix.integration == 'cocoapods'
+        run: |
+          sed -i '' -E '/78DABEA22ED26510000E7860|784666492D4C4C64000A1A5F/d' \
+            ios/Runner.xcodeproj/project.pbxproj
+          ! grep -nE 'ios/unified_esim|\.packages/FlutterFramework' ios/Runner.xcodeproj/project.pbxproj
+        working-directory: example
       # Unsigned: proves the Swift compiles and the app links. A signed,
       # installable IPA needs a signing certificate and provisioning profile.
       - name: Build example (unsigned)

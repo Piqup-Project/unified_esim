@@ -214,8 +214,10 @@ public final class UnifiedEsimPlugin: NSObject, FlutterPlugin {
   /// Maps by raw value so `.cancel` (added after iOS 12) needs no
   /// availability guard: 0 unknown, 1 fail, 2 success, 3 cancel.
   static func mapAddPlanResult(_ result: CTCellularPlanProvisioningAddPlanResult) -> [String: Any] {
-    let code = result.rawValue
-    switch code {
+    // rawValue is UInt; the Dart side and Outcome take a plain Int.
+    let rawValue = result.rawValue
+    let code = Int(rawValue)
+    switch rawValue {
     case CTCellularPlanProvisioningAddPlanResult.success.rawValue:
       return Outcome.installed(platformCode: code)
     case CTCellularPlanProvisioningAddPlanResult.fail.rawValue:
