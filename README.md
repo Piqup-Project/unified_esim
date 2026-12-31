@@ -98,5 +98,5 @@ Why the direct API is opt-in:
 ## Verification status
 
 - **Dart (114 tests pass, `flutter analyze` clean):** parser, links, registry, evaluator, install engine, method channel and example widget tests. Run them with `flutter test` here and in `example/`.
-- **Android:** `flutter build apk --debug` of `example/` succeeds against the public Android SDK (compileSdk 36, AGP 9.1.0, Kotlin 2.4.0), and the unit tests in `android/src/test` pass through Gradle. Android lint is not clean yet: it reports API-level errors for calls that are guarded at runtime in ways lint cannot follow. **Not yet run on a physical device.**
+- **Android:** `flutter build apk --debug` of `example/` succeeds against the public Android SDK (compileSdk 36, AGP 9.1.0, Kotlin 2.4.0), and the unit tests in `android/src/test` pass through Gradle. The CI workflow runs both. Android lint is not clean yet: it reports API-level errors for calls that are guarded at runtime in ways lint cannot follow. **Not yet run on a physical device.**
 - **iOS Swift: not compiled.** It was written against documented APIs, but no Swift toolchain was available. **Build and test it in Xcode before shipping.**
