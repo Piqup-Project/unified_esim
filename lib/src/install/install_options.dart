@@ -36,7 +36,11 @@ class EsimInstallOptions {
   final Set<EsimErrorCode> fallbackOn;
 
   /// The confirmation code, when the activation code requires one. Used by
-  /// [EsimInstallStrategy.directApi]; the OS flows prompt the user instead.
+  /// [EsimInstallStrategy.directApi] on iOS and on Android 12+; the OS flows
+  /// prompt the user instead.
+  ///
+  /// On Android 9–11 the public SDK cannot attach a code to a download, so it
+  /// is not sent there: Android asks the user for it during the download.
   final String? confirmationCode;
 
   /// Android direct API: enable the profile right after download.

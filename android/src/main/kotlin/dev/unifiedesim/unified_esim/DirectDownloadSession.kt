@@ -17,9 +17,10 @@ import java.util.UUID
  *
  * Works only when the caller is authorized for the profile (carrier privileges
  * per the profile's metadata, or the privileged WRITE_EMBEDDED_SUBSCRIPTIONS
- * permission). `EMBEDDED_SUBSCRIPTION_RESULT_RESOLVABLE_ERROR` only covers
- * consent for the currently active subscription; it cannot grant access to
- * the profile being downloaded.
+ * permission). `EMBEDDED_SUBSCRIPTION_RESULT_RESOLVABLE_ERROR` covers what the
+ * user can resolve on a system screen (consent for the currently active
+ * subscription, entering a confirmation code); it cannot grant access to the
+ * profile being downloaded.
  */
 internal class DirectDownloadSession(
     private val context: Context,
@@ -78,12 +79,13 @@ internal class DirectDownloadSession(
             if (!confirmationCode.isNullOrEmpty()) builder.setConfirmationCode(confirmationCode)
             return builder.build()
         }
-        val subscription = DownloadableSubscription.forActivationCode(code)
-        if (!confirmationCode.isNullOrEmpty()) {
-            @Suppress("DEPRECATION")
-            subscription.setConfirmationCode(confirmationCode)
-        }
-        return subscription
+        // Android 9-11: the public SDK cannot attach a confirmation code.
+        // DownloadableSubscription.Builder is API 31, and the older setter is a
+        // hidden framework method that is absent from android.jar. When the
+        // SM-DP+ requires a code, the download comes back as a resolvable
+        // error and the system's own screen asks the user for it (see
+        // startResolution), so a code supplied by the app is not used here.
+        return DownloadableSubscription.forActivationCode(code)
     }
 
     private fun registerReceiver() {
