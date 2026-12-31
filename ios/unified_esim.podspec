@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'unified_esim'
-  s.version          = '0.1.0'
+  s.version          = '0.1.1'
   s.summary          = 'Unified eSIM compatibility diagnostics, LPA activation-code parsing and multi-strategy profile installation for Android and iOS.'
   s.description      = <<-DESC
 Unified eSIM compatibility diagnostics, LPA activation-code parsing and multi-strategy profile installation for Android and iOS.

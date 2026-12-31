@@ -93,9 +93,10 @@ Why the direct API is opt-in:
 - **The Android provisioning link is documented by eSIM providers, not by Google.** It reportedly needs Google Play services ≥ 25.14.34. On Android 11+ a missing handler falls back automatically; on Android 9–10 a launch is reported with `handlerVerified: false`.
 - **`ACTION_START_EUICC_ACTIVATION` is documented as a carrier-app action.** The LPA may refuse other callers, in which case the eSIM settings screen opens instead.
 - **The "subscription changed" signal is a hint, not proof.** That is why it yields `userFlowCompletedVerifyInSettings` rather than `installed`.
+- **Confirmation codes on Android 9–11 come from the user, not the app.** The public SDK can attach `EsimInstallOptions.confirmationCode` to a direct download only from Android 12. On older versions the code is not sent, and Android asks the user for it during the download.
 
 ## Verification status
 
 - **Dart (114 tests pass, `flutter analyze` clean):** parser, links, registry, evaluator, install engine, method channel and example widget tests. Run them with `flutter test` here and in `example/`.
-- **Android:** compiled with Kotlin 2.4 against Android 16 framework classes and the Flutter 3.47.9 embedding, with `-Werror`. The JVM unit tests in `android/src/test` passed. A simulated device without eUICC exercised attach, every call and the full lifecycle without crashing. **Not yet run on a physical device or through AGP.**
+- **Android:** `flutter build apk --debug` of `example/` succeeds against the public Android SDK (compileSdk 36, AGP 9.1.0, Kotlin 2.4.0), and the unit tests in `android/src/test` pass through Gradle. Android lint is not clean yet: it reports API-level errors for calls that are guarded at runtime in ways lint cannot follow. **Not yet run on a physical device.**
 - **iOS Swift: not compiled.** It was written against documented APIs, but no Swift toolchain was available. **Build and test it in Xcode before shipping.**
